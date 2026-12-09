@@ -443,7 +443,11 @@ GitHub Release에는 검증된 실행 묶음만 올립니다. macOS에서 만든
 
 ### GitHub Actions 릴리스 workflow
 
+일반 코드 검증은 `.github/workflows/verify.yml`에서 push와 pull request마다 별도로 실행합니다. Windows와 Linux의 Python 3.11에서 소스 컴파일과 기존 단위 테스트를 실행하며, 모델 파일·Unity 라이선스·장비가 필요하지 않습니다. 이 결과는 실제 모델 추론, Unity 빌드 또는 장비 플레이의 검증 결과와 구분합니다.
+
 `.github/workflows/release.yml`은 수동 실행하는 draft release workflow입니다. 공개 Git에는 모델과 Unity Asset Store 자산을 넣지 않으므로 실행 전에 아래 secrets를 먼저 설정해야 합니다.
+
+필수 입력이 없으면 빌드를 시작하지 않고 실행의 Summary에 누락된 항목 이름을 표시합니다. secret 값은 출력하지 않습니다. 필수 입력 검사를 통과해도 자산 복원, OS별 테스트와 빌드가 모두 성공해야 draft release를 만들 수 있습니다.
 
 흐름:
 
@@ -506,6 +510,8 @@ https://api.github.com/repos/<owner>/<private-asset-repository>/releases/assets/
 릴리스 tag 이름은 GitHub Actions의 Release workflow 수동 실행 입력값으로 전달합니다. 현재 workflow에는 tag push 트리거가 없으므로 `git push origin v0.1.1`만으로 릴리스가 시작되지 않습니다.
 
 이미 있는 tag나 release가 아니라 새 tag 이름을 입력합니다. workflow는 release를 draft로 만들며 최종 publish는 GitHub Releases 화면에서 수동으로 합니다.
+
+현재 공개된 v0.1.1은 로컬 Unity 빌드로 제작한 배포본입니다. 수행한 검사와 ZIP 검사값은 [v0.1.1 릴리스 노트](https://github.com/potterLim/mouth-of-truth/releases/tag/v0.1.1)에 기록되어 있습니다. 새 자동 빌드는 기존 배포본을 유지한 채 별도의 새 tag로 검증합니다. 실제 실행과 손 입력·마이크·카메라 확인 결과는 대상 OS별로 기록합니다.
 
 ### 로컬 릴리스 빌드
 

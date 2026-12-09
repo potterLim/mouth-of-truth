@@ -187,6 +187,22 @@ namespace MouthOfTruth.Editor
 
         private static void configureEnvironmentLighting(Scene scene)
         {
+            // The source demo references a volume profile omitted from its Asset Store package.
+            // Reuse the tracked empty profile rather than saving a dangling scene reference.
+            VolumeProfile defaultProfile = AssetDatabase.LoadAssetAtPath<VolumeProfile>("Assets/DefaultVolumeProfile.asset");
+
+            foreach (GameObject rootObject in scene.GetRootGameObjects())
+            {
+                foreach (Volume volume in rootObject.GetComponentsInChildren<Volume>(true))
+                {
+                    if (volume.sharedProfile == null)
+                    {
+                        volume.sharedProfile = defaultProfile;
+                        EditorUtility.SetDirty(volume);
+                    }
+                }
+            }
+
             RenderSettings.ambientMode = AmbientMode.Flat;
             RenderSettings.ambientLight = new Color(0.17f, 0.17f, 0.20f, 1.0f);
             RenderSettings.fog = true;

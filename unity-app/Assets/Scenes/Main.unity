@@ -711,7 +711,7 @@ MonoBehaviour:
   priority: 0
   blendDistance: 0
   weight: 1
-  sharedProfile: {fileID: 11400000, guid: a6560a915ef98420e9faacc1c7438823, type: 2}
+  sharedProfile: {fileID: 11400000, guid: a7e9dda780bdf45389904b44b4793eec, type: 2}
 --- !u!1 &186413475
 GameObject:
   m_ObjectHideFlags: 0

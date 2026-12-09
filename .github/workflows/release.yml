@@ -55,7 +55,16 @@ jobs:
           fi
 
           if (( ${#missing_inputs[@]} > 0 )); then
-            printf 'Missing release input or secret: %s\n' "${missing_inputs[@]}" >&2
+            {
+              echo "## Release prerequisites"
+              echo
+              echo "Release builds have not started. Configure the missing inputs and run Release again."
+              echo
+              echo "| Required input | Status |"
+              echo "| --- | --- |"
+              printf '| `%s` | Missing |\n' "${missing_inputs[@]}"
+            } >> "${GITHUB_STEP_SUMMARY}"
+            printf '::error::Missing release input or secret: %s\n' "${missing_inputs[@]}"
             exit 1
           fi
 
@@ -70,11 +79,17 @@ jobs:
           fi
 
           if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
-            echo "Release ${RELEASE_TAG} already exists. Delete it or use a new tag." >&2
+            echo "::error::Release ${RELEASE_TAG} already exists. Use a new tag for the next draft release."
             exit 1
           fi
 
           echo "Release inputs are valid."
+          {
+            echo "## Release prerequisites"
+            echo
+            echo "Required inputs are present, the tag exists, and no release uses that tag."
+            echo "The macOS and Windows jobs must still restore assets, pass tests, and build successfully."
+          } >> "${GITHUB_STEP_SUMMARY}"
 
   build-macos:
     name: Build macOS
@@ -341,7 +356,7 @@ jobs:
           EOF
 
           if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
-            echo "Release ${RELEASE_TAG} already exists. Delete it or use a new tag." >&2
+            echo "::error::Release ${RELEASE_TAG} already exists. Use a new tag for the next draft release."
             exit 1
           fi
 

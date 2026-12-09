@@ -24,8 +24,10 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compile Python sources
-        run: python -m compileall -q python-engine/src
+        run: python -m compileall -q python-engine/src python-engine/scripts/verify_model_runtime.py tools/restore-from-release.py tools/tests
       - name: Test bridge contracts and judgment rules
         run: python -m unittest discover -s python-engine/tests -v
+      - name: Test release recovery integrity and file preservation
+        run: python -m unittest discover -s tools/tests -v
       - name: Check patch whitespace
         run: git diff --check

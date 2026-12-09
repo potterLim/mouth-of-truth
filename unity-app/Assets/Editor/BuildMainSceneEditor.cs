@@ -41,7 +41,7 @@ namespace MouthOfTruth.Editor
         public static void Run()
         {
             ConfigureUniversalRenderPipelineEditor.Run();
-            validateRequiredThirdPartyAssets();
+            ValidateRequiredThirdPartyAssets();
             normalizeThirdPartyModelImports();
             Scene sourceScene = EditorSceneManager.OpenScene(DUNGEON_DEMO_SCENE_PATH, OpenSceneMode.Single);
             Transform sourceEnvironmentRoot = findRequiredRoot(sourceScene, "Models");

@@ -54,6 +54,14 @@ UNITY_EDITOR_PATH=/Applications/Unity/Hub/Editor/6000.4.1f1/Unity.app/Contents/M
 export MOUTH_OF_TRUTH_CONDA_ENV="<conda-env-name>"
 ```
 
+Windows에서 Unity EditMode 테스트를 실행할 때:
+
+```powershell
+.\tools\run-unity-editmode-tests.ps1 -UnityEditorPath 'C:\Program Files\Unity\Hub\Editor\6000.4.1f1\Editor\Unity.exe'
+```
+
+결과 XML과 로그는 `artifacts/unity-tests/`에 저장합니다. 실행 실패, 결과 누락, 테스트 0건 또는 실패가 있으면 스크립트도 실패로 끝납니다. 이 테스트는 모델과 Asset Store 환경 자산 없이도 게임 로직을 검증할 수 있습니다.
+
 ## 4. 모델 파일 복원
 
 모델 파일은 Git에 포함하지 않습니다. `mouth-of-truth-models-required.tar.gz` 묶음 파일을 받은 뒤 저장소 루트에서 복원합니다.
@@ -97,6 +105,38 @@ shasum -a 256 \
 ```
 
 macOS와 Windows 릴리스 빌드는 위 필수 모델의 존재 여부와 SHA-256을 자동으로 확인합니다. 필수 파일이 없거나 검사값이 다르면 빌드가 중단됩니다.
+
+### 원본 PC가 없을 때 공개 배포본에서 복구
+
+학습된 필수 모델 4개와 Windows Python 실행 환경은 [v0.1.1 Windows ZIP](https://github.com/potterLim/mouth-of-truth/releases/download/v0.1.1/MouthOfTruth-windows.zip)에도 들어 있습니다. 모델을 다시 학습하거나 원본 데이터셋을 준비할 필요는 없습니다.
+
+1. 공개 ZIP을 작업 폴더 밖에 내려받습니다. 압축을 풀거나 내용을 바꾸지 않습니다.
+2. Python 3.11 이상에서 아래 명령을 실행합니다. Windows 런타임 복구 옵션은 Windows에서만 사용할 수 있습니다.
+
+```powershell
+python tools/restore-from-release.py 'C:\Downloads\MouthOfTruth-windows.zip' --windows-runtime
+```
+
+스크립트는 ZIP 전체의 SHA-256 `4dbfdafadae366e27488262c0edd8867ddc0472eb709796ba14a818033b5e583`과 필수 모델별 검사값을 확인한 뒤 `python-engine/models/`와 `python-runtime-windows/`에 복원합니다. 현재 소스나 문서는 배포본의 옛 파일로 덮어쓰지 않습니다. 다른 내용의 로컬 모델이나 이미 있는 런타임을 발견하면 중단합니다. 모델만 복원하거나 macOS/Linux에서 실행할 때는 `--windows-runtime`을 생략합니다. 모델만 복원하는 명령은 검사값이 일치하는 기존 모델을 유지하며 다시 실행할 수 있습니다.
+
+복원한 Windows 실행 환경으로 확인:
+
+```powershell
+& .\python-runtime-windows\python.exe -m compileall -q python-engine/src
+$env:PYTHONPATH = (Join-Path (Get-Location) 'python-engine\src')
+& .\python-runtime-windows\python.exe -m unittest discover -s python-engine/tests -v
+& .\python-runtime-windows\python.exe python-engine/scripts/verify_model_runtime.py
+```
+
+마지막 명령은 네트워크 모델 다운로드를 끄고 얼굴 모델과 음성 모델을 실제로 로드해 합성 이미지·음성의 CPU 추론을 수행합니다. 카메라·마이크를 사용하지 않으며, 판정 정확도나 현장 장비 검증을 의미하지 않습니다. 복원한 Windows 런타임은 Windows 릴리스 빌드에서 자동 인식하므로 conda 환경을 새로 패키징하지 않아도 됩니다.
+
+복구 범위의 한계:
+
+- Asset Store의 Dungeon Modular Pack, Persian Carpets URP 원본은 ZIP에 없습니다. [자산 복원 절차](../THIRD_PARTY_ASSETS.md#unity-asset-store-환경-자산)에 따라 보유 계정에서 다시 가져옵니다. 기존 `Main.unity`만 있어도 원본 mesh/material이 없으면 동일한 3D 장면을 재빌드할 수 없습니다. 릴리스 빌드는 이 상태를 검사해 기존 배포 폴더를 지우기 전에 중단합니다.
+- 선택 Whisper 캐시와 macOS Python 런타임은 이 복구 도구의 대상이 아닙니다. macOS 재빌드는 macOS에서 별도로 검증합니다.
+- 로컬 Unity 실행은 Unity Hub에 활성화된 해당 PC의 라이선스를 사용합니다. 이 복구 작업에는 GitHub secrets나 Unity 계정 비밀번호가 필요하지 않습니다. 로컬 실행 성공이 GitHub Actions의 Unity 인증 설정을 대신하지는 않습니다.
+
+복원한 대용량 파일은 기존 `.gitignore` 대상이며 공개 Git에 추가하지 않습니다.
 
 로컬 모델 파일로 묶음 파일을 만들 때:
 

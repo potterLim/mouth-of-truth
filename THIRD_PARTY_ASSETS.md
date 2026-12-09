@@ -9,9 +9,9 @@
 | Dungeon Modular Pack | 미포함 | 필요 | Unity Asset Store에서 라이선스를 보유한 계정으로 가져옵니다. |
 | Persian Carpets URP | 미포함 | 필요 | Unity Asset Store에서 라이선스를 보유한 계정으로 가져옵니다. |
 | 실행 이미지, 오디오, 질문 자산 | 포함 | 불필요 | `unity-app/Assets/StreamingAssets/` 아래에 포함되어 있습니다. |
-| 얼굴/음성 모델 파일 | 미포함 | 필요 | 모델 묶음 파일을 받아 `python-engine/models/`에 복원합니다. |
+| 얼굴/음성 모델 파일 | 미포함 | 필요 | 모델 묶음 또는 공개 배포 ZIP에서 `python-engine/models/`에 복원합니다. |
 | Whisper 캐시 | 미포함 | 선택 | 전사 기능을 켤 때만 필요합니다. |
-| Python 실행 환경 묶음 | 미포함 | 릴리스 빌드 시 생성 | `python-runtime/`, `python-runtime-windows/`는 Git에 넣지 않습니다. |
+| Python 실행 환경 묶음 | 미포함 | 생성 또는 복원 | Windows는 공개 ZIP에서 복원할 수 있습니다. `python-runtime/`, `python-runtime-windows/`는 Git에 넣지 않습니다. |
 | 빌드 결과물 | 미포함 | 릴리스 빌드 시 생성 | `dist/`는 Git에 넣지 않습니다. |
 
 ## Ultraleap
@@ -172,6 +172,8 @@ python-engine/models/voice/best_wav2vec2_iemocap/config.json
 python-engine/models/voice/best_wav2vec2_iemocap/model.safetensors
 python-engine/models/voice/best_wav2vec2_iemocap/preprocessor_config.json
 ```
+
+원본 PC나 모델 묶음을 잃은 경우에는 [공개 v0.1.1 Windows ZIP에서 복구](docs/setup-and-release.md#원본-pc가-없을-때-공개-배포본에서-복구)할 수 있습니다. 필수 모델과 Windows Python 런타임의 복구 경로이며, Unity Asset Store 원본 자산은 별도로 다시 가져와야 합니다.
 
 모델 묶음 복원:
 

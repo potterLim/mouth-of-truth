@@ -40,6 +40,8 @@ Unity는 게임 화면, Ultraleap 손 입력, 마이크 녹음, 웹캠 캡처를
 
 자동 릴리스의 준비 항목과 로컬 빌드 절차는 [프로젝트 설정과 릴리스 빌드](docs/setup-and-release.md#github-actions-릴리스-workflow)에 정리되어 있습니다.
 
+원본 개발 PC나 모델 묶음 파일이 없어도 공개된 v0.1.1 Windows ZIP에서 필수 모델과 Windows Python 런타임을 복원할 수 있습니다. [공개 배포본에서 복구하는 절차](docs/setup-and-release.md#원본-pc가-없을-때-공개-배포본에서-복구)를 제공합니다. Unity Asset Store의 3D 환경 원본은 라이선스를 보유한 계정으로 다시 가져와야 하며, 빠진 상태에서는 새 릴리스 빌드를 중단합니다.
+
 실행:
 
 1. Ultraleap Hand Tracking Software를 설치하고 실행합니다.
@@ -112,7 +114,7 @@ PYTHONPATH=python-engine/src python -m unittest discover -s python-engine/tests
 | Dungeon Modular Pack | `unity-app/Assets/ThirdParty/Environment/DungeonModularPack/` | [서드파티 자산과 런타임](THIRD_PARTY_ASSETS.md) |
 | Persian Carpets URP | `unity-app/Assets/ThirdParty/Environment/PersianCarpetUrp/` | [서드파티 자산과 런타임](THIRD_PARTY_ASSETS.md) |
 | Ultraleap Hand Tracking Software | 실행 PC | [서드파티 자산과 런타임](THIRD_PARTY_ASSETS.md) |
-| Python 실행 환경 묶음 | `python-runtime/`, `python-runtime-windows/` | 릴리스 빌드 때 생성 |
+| Python 실행 환경 묶음 | `python-runtime/`, `python-runtime-windows/` | 새로 생성하거나 Windows 배포 ZIP에서 복원 |
 
 모델 묶음 복원:
 

@@ -39,6 +39,10 @@ namespace MouthOfTruth.Editor
 
         public static void PrepareMainSceneForBuild(string mainScenePath)
         {
+            // A tracked scene can still load while its excluded meshes/materials are missing.
+            // Fail before replacing a previous distribution with an incomplete environment.
+            BuildMainSceneEditor.ValidateRequiredThirdPartyAssets();
+
             if (AssetDatabase.LoadAssetAtPath<SceneAsset>(mainScenePath) == null)
             {
                 throw new BuildFailedException($"Main scene is missing: {mainScenePath}. Run Mouth Of Truth/Build Main Scene before creating a release.");

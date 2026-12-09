@@ -8,7 +8,7 @@ namespace MouthOfTruth.Editor
 {
     public static partial class BuildMainSceneEditor
     {
-        private static void validateRequiredThirdPartyAssets()
+        public static void ValidateRequiredThirdPartyAssets()
         {
             foreach (string requiredAssetPath in REQUIRED_THIRD_PARTY_ASSET_PATHS)
             {

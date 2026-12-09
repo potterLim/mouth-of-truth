@@ -152,8 +152,15 @@ Windows Unity Editor의 Python 브리지도 복원한 `python-runtime-windows/py
 | 복구 도구 보호 동작 | 손상된 ZIP 거부, 경로 이탈 차단, 기존 소스·다른 모델 보존 테스트 3개 통과 |
 | Unity `6000.4.1f1 (8535861f39e1)` | Windows EditMode 테스트 19개 통과, 실패·건너뜀 0개 |
 | 누락 자산이 있는 릴리스 빌드 | Dungeon Modular Pack 누락을 명시하고 중단, 기존 배포 폴더의 검사 파일 보존 확인 |
+| Asset Store 원본 복원 | 보유 계정에서 Dungeon Modular Pack·Persiang Carpets URP `1.0`을 다시 받아 폴더와 `.meta` 복원 |
+| 기존 장면 참조 | 참조 GUID 28개 모두 해결, 샘플에서 끊겨 있던 Volume Profile은 저장소의 빈 기본 프로필로 연결 |
+| 새 Windows 배포본 | `StandaloneWindows64` 빌드 성공, ZIP 29,916개 항목의 CRC 검사 통과 |
+| 배포된 Python 환경 | 배포 폴더의 `python-runtime/python.exe`로 얼굴·음성 모델의 오프라인 CPU 추론 통과 |
+| CI용 비공개 자산 묶음 | 482개 항목, 필수 모델 4개 검사값과 환경 폴더·루트 `.meta` 2쌍 확인 |
 
-Unity 원본 장면과 표시 자산, 패키지 버전은 유지했습니다. 새 Windows/macOS 배포본의 전체 재빌드, 실제 손 입력·카메라·마이크를 연결한 플레이 검증은 이 기록의 통과 항목에 포함하지 않습니다. 전체 재빌드는 Asset Store 원본 자산을 복원한 뒤 수행합니다.
+장면 배치와 표시 자산, 패키지 버전은 유지했습니다. 새 Windows ZIP은 907,339,608바이트이며 SHA-256은 `b102178b5e60758953656b1c1b6e36f827fff28fd0cac4a26d65a46ac4a61a5e`입니다. 필수 얼굴·음성 모델을 포함하며 선택 Whisper 캐시는 이 빌드에 포함하지 않았습니다.
+
+이 기록은 현재 PC의 Unity Hub 라이선스로 수행한 로컬 Windows 검증입니다. GitHub Actions Unity 자동 릴리스, macOS 재빌드와 실제 손 입력·카메라·마이크를 연결한 플레이 검증은 별도 대상입니다. 새 Windows ZIP은 로컬 검증 산출물이며 공개 다운로드의 v0.1.1과 구분합니다.
 
 로컬 모델 파일로 묶음 파일을 만들 때:
 
@@ -545,6 +552,12 @@ unity-app/Assets/ThirdParty/Environment/PersianCarpetUrp.meta
 
 ```bash
 tools/package-ci-release-assets.sh
+```
+
+Windows PowerShell:
+
+```powershell
+.\tools\package-ci-release-assets.ps1
 ```
 
 생성 위치:

@@ -69,6 +69,7 @@ unity-app/Assets/ThirdParty/Environment/PersianCarpetUrp/
 /assets/**/*.meta
 
 # Unity generated project files
+unity-app/.vsconfig
 unity-app/*.csproj
 unity-app/*.unityproj
 unity-app/*.sln

@@ -150,9 +150,16 @@ unity-app/Assets/ThirdParty/Environment/PersianCarpetUrp/Textures/
 
 1. Unity Hub에서 `unity-app`을 엽니다.
 2. Unity Asset Store 또는 Package Manager `My Assets`에서 위 두 자산을 내려받습니다.
-3. 가져온 위치가 위 경로와 다르면 폴더 이름을 맞춥니다.
-4. `Mouth Of Truth > Build Main Scene`을 실행합니다.
-5. `Assets/Scenes/Main.unity`가 정상 저장되는지 확인합니다.
+3. 가져온 위치가 위 경로와 다르면 Unity를 닫고 폴더와 같은 이름의 `.meta` 파일을 함께 이동합니다. 기본 가져오기 경로는 아래와 같습니다.
+4. `Assets/Scenes/Main.unity`를 열어 기존 모델과 머티리얼 연결을 확인합니다. 저장소의 기존 장면을 그대로 사용할 수 있습니다.
+5. 장면을 새로 생성해야 할 때는 `Mouth Of Truth > Build Main Scene`을 실행하고 `Assets/Scenes/Main.unity`가 정상 저장되는지 확인합니다.
+
+| 기본 가져오기 경로 | 이 프로젝트의 복원 경로 |
+| --- | --- |
+| `Assets/DungeonModularPack/` | `Assets/ThirdParty/Environment/DungeonModularPack/` |
+| `Assets/Persian_Carpet_URP/` | `Assets/ThirdParty/Environment/PersianCarpetUrp/` |
+
+원본 개발 PC가 없어도 보유 계정의 `Window > Package Management > My Assets`에서 다시 내려받을 수 있습니다. 2026-12-10에는 두 자산의 `1.0` 원본을 이 경로로 복원해 Windows 릴리스 빌드를 확인했습니다.
 
 `BuildMainSceneEditor`는 Dungeon Modular Pack의 demo scene과 prefab을 원본으로 사용합니다.
 

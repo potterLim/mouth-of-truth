@@ -34,7 +34,8 @@ Unity는 게임 화면, Ultraleap 손 입력, 마이크 녹음, 웹캠 캡처를
 | 구분 | 범위와 확인 방법 |
 | --- | --- |
 | 공개 배포본 | v0.1.1은 로컬 Unity 빌드로 제작했습니다. OS별 ZIP과 SHA-256 파일, 수행한 검사는 [릴리스 노트](https://github.com/potterLim/mouth-of-truth/releases/tag/v0.1.1)에 있습니다. |
-| 일반 자동 검증 | [Verify](https://github.com/potterLim/mouth-of-truth/actions/workflows/verify.yml)는 Windows·Linux에서 Python 소스 컴파일과 브리지 계약·판정 규칙 테스트를 실행합니다. 모델과 Unity 인증 정보가 필요하지 않습니다. |
+| 일반 자동 검증 | [Verify](https://github.com/potterLim/mouth-of-truth/actions/workflows/verify.yml)는 Windows·Linux에서 Python 소스 컴파일과 브리지 계약·판정 규칙·복구 도구 테스트를 실행합니다. 모델과 Unity 인증 정보가 필요하지 않습니다. |
+| 원본 PC 없는 복구 | 2026-12-10에 공개 ZIP에서 모델·Windows Python 런타임을 복원해 실제 모델 추론과 Windows Unity EditMode 테스트 19개를 통과했습니다. [복구 검증 기록](docs/setup-and-release.md#복구-검증-기록-2026-12-10)을 참고하세요. |
 | 자동 릴리스 빌드 | [Release](https://github.com/potterLim/mouth-of-truth/actions/workflows/release.yml)는 필수 secrets와 비공개 자산을 준비한 뒤 수동 실행합니다. 일반 검증 통과와 별도로 macOS·Windows 빌드의 성공을 확인해야 합니다. |
 | 실행·장비 연동 | 손 입력, 마이크, 카메라와 실제 모델의 동작은 대상 OS와 장비에서 별도로 확인합니다. Python 규칙 테스트의 통과 범위에 포함되지 않습니다. |
 

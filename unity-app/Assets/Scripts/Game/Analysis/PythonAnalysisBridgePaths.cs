@@ -60,6 +60,16 @@ namespace MouthOfTruth.Game.Analysis
                 }
             }
 
+            if (Application.platform == RuntimePlatform.WindowsEditor || Application.platform == RuntimePlatform.WindowsPlayer)
+            {
+                string recoveredPythonPath = Path.Combine(runtimeRootPath, "python-runtime-windows", "python.exe");
+
+                if (File.Exists(recoveredPythonPath))
+                {
+                    return recoveredPythonPath;
+                }
+            }
+
             return string.Empty;
         }
 

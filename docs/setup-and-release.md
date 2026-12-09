@@ -130,6 +130,8 @@ $env:PYTHONPATH = (Join-Path (Get-Location) 'python-engine\src')
 
 마지막 명령은 네트워크 모델 다운로드를 끄고 얼굴 모델과 음성 모델을 실제로 로드해 합성 이미지·음성의 CPU 추론을 수행합니다. 카메라·마이크를 사용하지 않으며, 판정 정확도나 현장 장비 검증을 의미하지 않습니다. 복원한 Windows 런타임은 Windows 릴리스 빌드에서 자동 인식하므로 conda 환경을 새로 패키징하지 않아도 됩니다.
 
+Windows Unity Editor의 Python 브리지도 복원한 `python-runtime-windows/python.exe`를 자동으로 찾습니다. 명시한 `MOUTH_OF_TRUTH_PYTHON`과 기존 `python-runtime/` 실행 환경이 있으면 그 설정을 먼저 사용합니다.
+
 복구 범위의 한계:
 
 - Asset Store의 Dungeon Modular Pack, Persian Carpets URP 원본은 ZIP에 없습니다. [자산 복원 절차](../THIRD_PARTY_ASSETS.md#unity-asset-store-환경-자산)에 따라 보유 계정에서 다시 가져옵니다. 기존 `Main.unity`만 있어도 원본 mesh/material이 없으면 동일한 3D 장면을 재빌드할 수 없습니다. 릴리스 빌드는 이 상태를 검사해 기존 배포 폴더를 지우기 전에 중단합니다.
@@ -137,6 +139,21 @@ $env:PYTHONPATH = (Join-Path (Get-Location) 'python-engine\src')
 - 로컬 Unity 실행은 Unity Hub에 활성화된 해당 PC의 라이선스를 사용합니다. 이 복구 작업에는 GitHub secrets나 Unity 계정 비밀번호가 필요하지 않습니다. 로컬 실행 성공이 GitHub Actions의 Unity 인증 설정을 대신하지는 않습니다.
 
 복원한 대용량 파일은 기존 `.gitignore` 대상이며 공개 Git에 추가하지 않습니다.
+
+### 복구 검증 기록 (2026-12-10)
+
+원본 개발 PC 없이 공개 Windows 배포본과 이 저장소로 아래 항목을 확인했습니다.
+
+| 검사 | 결과 |
+| --- | --- |
+| 공개 v0.1.1 Windows ZIP 무결성 | 공개 SHA-256과 일치 |
+| 필수 모델 복원 | 4개 파일의 SHA-256 모두 일치 |
+| 복원한 Windows Python 환경 | 소스 컴파일, 기존 테스트 16개, 얼굴·음성 모델의 오프라인 CPU 추론 통과 |
+| 복구 도구 보호 동작 | 손상된 ZIP 거부, 경로 이탈 차단, 기존 소스·다른 모델 보존 테스트 3개 통과 |
+| Unity `6000.4.1f1 (8535861f39e1)` | Windows EditMode 테스트 19개 통과, 실패·건너뜀 0개 |
+| 누락 자산이 있는 릴리스 빌드 | Dungeon Modular Pack 누락을 명시하고 중단, 기존 배포 폴더의 검사 파일 보존 확인 |
+
+Unity 원본 장면과 표시 자산, 패키지 버전은 유지했습니다. 새 Windows/macOS 배포본의 전체 재빌드, 실제 손 입력·카메라·마이크를 연결한 플레이 검증은 이 기록의 통과 항목에 포함하지 않습니다. 전체 재빌드는 Asset Store 원본 자산을 복원한 뒤 수행합니다.
 
 로컬 모델 파일로 묶음 파일을 만들 때:
 

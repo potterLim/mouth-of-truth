@@ -258,6 +258,47 @@ namespace MouthOfTruth.Editor.Tests.Game
         }
 
         [Test]
+        public void WindowsPythonBridgeFindsRecoveredRuntimeAndPreservesInterpreterPriority()
+        {
+            if (Application.platform != RuntimePlatform.WindowsEditor)
+            {
+                Assert.Ignore("Windows runtime recovery applies only to Windows.");
+            }
+
+            string previousRuntimeRoot = Environment.GetEnvironmentVariable("MOUTH_OF_TRUTH_RUNTIME_ROOT");
+            string previousInterpreterPath = Environment.GetEnvironmentVariable("MOUTH_OF_TRUTH_PYTHON");
+            string temporaryRuntimeRoot = createTemporaryRuntimeRoot();
+
+            try
+            {
+                Environment.SetEnvironmentVariable("MOUTH_OF_TRUTH_RUNTIME_ROOT", temporaryRuntimeRoot);
+                Environment.SetEnvironmentVariable("MOUTH_OF_TRUTH_PYTHON", null);
+                string recoveredInterpreterPath = Path.Combine(temporaryRuntimeRoot, "python-runtime-windows", "python.exe");
+                Directory.CreateDirectory(Path.GetDirectoryName(recoveredInterpreterPath));
+                File.WriteAllText(recoveredInterpreterPath, string.Empty);
+
+                Assert.That(Path.GetFullPath(PythonAnalysisBridgePaths.GetPythonInterpreterPath()), Is.EqualTo(recoveredInterpreterPath));
+
+                string packagedInterpreterPath = Path.Combine(temporaryRuntimeRoot, "python-runtime", "python.exe");
+                Directory.CreateDirectory(Path.GetDirectoryName(packagedInterpreterPath));
+                File.WriteAllText(packagedInterpreterPath, string.Empty);
+
+                Assert.That(Path.GetFullPath(PythonAnalysisBridgePaths.GetPythonInterpreterPath()), Is.EqualTo(packagedInterpreterPath));
+
+                string configuredInterpreterPath = Path.Combine(temporaryRuntimeRoot, "custom-python.exe");
+                Environment.SetEnvironmentVariable("MOUTH_OF_TRUTH_PYTHON", configuredInterpreterPath);
+
+                Assert.That(PythonAnalysisBridgePaths.GetPythonInterpreterPath(), Is.EqualTo(configuredInterpreterPath));
+            }
+            finally
+            {
+                Environment.SetEnvironmentVariable("MOUTH_OF_TRUTH_RUNTIME_ROOT", previousRuntimeRoot);
+                Environment.SetEnvironmentVariable("MOUTH_OF_TRUTH_PYTHON", previousInterpreterPath);
+                Directory.Delete(temporaryRuntimeRoot, true);
+            }
+        }
+
+        [Test]
         public void SessionArtifactCleanerDeletesAnalysisArtifactsInsideWorkspace()
         {
             string previousRuntimeRoot = Environment.GetEnvironmentVariable("MOUTH_OF_TRUTH_RUNTIME_ROOT");

@@ -160,7 +160,7 @@ Windows Unity Editor의 Python 브리지도 복원한 `python-runtime-windows/py
 
 장면 배치와 표시 자산, 패키지 버전은 유지했습니다. 새 Windows ZIP은 907,339,608바이트이며 SHA-256은 `b102178b5e60758953656b1c1b6e36f827fff28fd0cac4a26d65a46ac4a61a5e`입니다. 필수 얼굴·음성 모델을 포함하며 선택 Whisper 캐시는 이 빌드에 포함하지 않았습니다.
 
-이 기록은 현재 PC의 Unity Hub 라이선스로 수행한 로컬 Windows 검증입니다. GitHub Actions Unity 자동 릴리스, macOS 재빌드와 실제 손 입력·카메라·마이크를 연결한 플레이 검증은 별도 대상입니다. 새 Windows ZIP은 로컬 검증 산출물이며 공개 다운로드의 v0.1.1과 구분합니다.
+이 기록은 현재 PC의 Unity Hub 라이선스로 수행한 로컬 Windows 검증입니다. GitHub Actions Unity 자동 릴리스, macOS 재빌드와 실제 손 입력·카메라·마이크를 연결한 플레이 검증은 별도 대상입니다. 검증한 Windows ZIP과 SHA-256 파일은 [v0.1.2 릴리스](https://github.com/potterLim/mouth-of-truth/releases/tag/v0.1.2)에 배포하며, macOS는 기존 v0.1.1을 사용합니다. CI용 비공개 자산 묶음은 공개 릴리스에 첨부하지 않습니다.
 
 로컬 모델 파일로 묶음 파일을 만들 때:
 
